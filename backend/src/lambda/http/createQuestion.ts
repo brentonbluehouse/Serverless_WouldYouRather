@@ -13,12 +13,12 @@ export const handler = middy(async (event: APIGatewayProxyEvent): Promise<APIGat
   logger.info('Processing event: ', event)
   const userId = getUserId(event)
   const newQuestion: CreateQuestionRequest = JSON.parse(event.body) 
-  const items = await createQuestion(newQuestion, userId)
+  const item = await createQuestion(newQuestion, userId)
 
   return {
     statusCode: 200,
     body: JSON.stringify({
-      items
+      item
     })
   }
 })
